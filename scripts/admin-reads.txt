@@ -23,6 +23,10 @@ refuse  /api/v1/me/tokens                 # nothing to list, nothing a visitor n
 refuse  /api/v1/mqtt-brokers              # broker passwords in clear; none configured, refused so it stays harmless
 refuse  /api/v1/mqtt-publishers           # idem, and their broker's password
 refuse  /api/v1/notification-publishers   # Telegram bot tokens, webhook secrets; none configured
+refuse  /api/v1/annexes/discovered        # the Solite boxes heard on the host's network: nothing a visitor needs
+refuse  /api/v1/shared-access             # its lines carry access codes; off here, refused so it stays harmless
+show    /api/v1/annexes                   # open to every session in the core, no token in it; none attached
+show    /api/v1/services                  # the Connections page reads it; empty without the Docker socket, which check-compose.sh forbids
 show    /api/v1/settings                  # every page reads it; no secret in it — verify-showroom.sh checks, key by key
 show    /api/v1/logs                      # the engine at work, pino-redacted; no client IP (checked in the walk)
 show    /api/v1/dashboard/widgets         # the GET is open to everyone already; only writes are admin-gated
