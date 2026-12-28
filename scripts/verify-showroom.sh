@@ -50,14 +50,18 @@ summary=$(python3 -c "
 import json
 d = json.load(open('$API_BODY'))
 ints = d.get('integrations', {})
-bad = [k for k, v in ints.items() if v.get('status') != 'connected']
+# The core ships integrations nobody set up here (Solite): \`not_configured\` is not a
+# fault. The simulator is the house itself, and has to be connected.
+bad = [k for k, v in ints.items() if v.get('status') not in ('connected', 'not_configured')]
+if ints.get('simulator', {}).get('status') != 'connected' and 'simulator' not in bad:
+    bad.append('simulator')
 dev = d.get('devices', {})
 print(len(ints), ','.join(bad) or '-', dev.get('total', 0), dev.get('offline', 0))
 ")
 read -r n_int bad_int n_dev n_offline <<<"$summary"
 [ "$n_int" -ge 1 ] || fail "no integration at all — the simulator did not load"
 [ "$bad_int" = "-" ] || fail "integration(s) not connected: $bad_int"
-[ "$bad_int" = "-" ] && [ "$n_int" -ge 1 ] && ok "$n_int integration(s), all connected"
+[ "$bad_int" = "-" ] && [ "$n_int" -ge 1 ] && ok "$n_int integration(s), the simulator connected, none in fault"
 
 # ── devices ───────────────────────────────────────────────────────────────────
 [ "$n_dev" -ge 80 ] || fail "$n_dev devices — the fixture expects about ninety"
