@@ -123,8 +123,8 @@ services:
       - ./queue:/app:ro
     environment:
       - SOWEL_URL=http://sowel:3000
-      - GUEST_USERNAME=${GUEST_USERNAME:?}
-      - GUEST_PASSWORD=${GUEST_PASSWORD:?}
+      - GUEST_USERNAME=${GUEST_USERNAME}
+      - GUEST_PASSWORD=${GUEST_PASSWORD}
     depends_on:
       - sowel
     logging:
