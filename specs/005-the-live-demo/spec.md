@@ -80,7 +80,11 @@ demo:
 ### FR2 — Actions
 
 The strip lists what a visitor can do — the journeys of spec 004: walk into the
-bathroom, go to child's room 2, settle in the living room, open the office window.
+bathroom, go to child's room 2, settle in the living room — and **make a cloud pass**
+(amended 2026-09-27: "open the office window" made no sense to the owner; a cloud by
+day speaks for the solar side: the production drops, the house's sky dims, the solar
+arbiter adapts, and Sowel follows on its live energy page). The cloud is offered by
+day only, and says why at night; it lasts two minutes (simulator spec 002, amended).
 Choosing one **adds it to the queue**; it does not happen at once.
 
 **What a visitor does in Sowel goes to the queue too** (owner, 2026-09-27): switching a
@@ -137,9 +141,10 @@ While an action runs, every visitor's page shows it:
 
 - **the 3D** walks the running visitor's figure, labelled with their name ("Visiteur
   3"): amber when it is the viewer's own, grey otherwise;
-- **Sowel follows**: when an action starts, the interface opens the page of its room
-  and points at what changed — the card, the recipe — with a short bubble ("Cette
-  recette a vu Visiteur 3 entrer, et a allumé").
+- **Sowel follows**: when an action starts, the interface opens the page of its room.
+  The words — "Motion Light t'a vu entrer, et a agi" — are in the window, under the
+  running action. Nothing is drawn over Sowel (amended the same day: a thick amber ring
+  and a bubble, then a pulsing wash, were each "moche" — the page and the words say it).
 
 **Suivre** is on by default and can be turned off: a visitor browsing Sowel is not
 dragged away by someone else's action. Their own action always brings them back.
@@ -152,15 +157,15 @@ read "Toi".
 
 ## Acceptance criteria
 
-- [ ] AC1 — From the landing page, one click opens Sowel with the house's window open.
-- [ ] AC2 — Two browsers: an action from each runs one after the other; both see the
+- [x] AC1 — From the landing page, one click opens Sowel with the house's window open.
+- [x] AC2 — Two browsers: an action from each runs one after the other; both see the
       queue, both see each action run, and both journals read the same.
-- [ ] AC3 — A lamp switched from its card in Sowel appears in the queue, runs, and stays
+- [x] AC3 — A lamp switched from its card in Sowel appears in the queue, runs, and stays
       in the journal with who did it.
-- [ ] AC4 — A visitor cannot queue a second action while theirs waits.
-- [ ] AC5 — With "Suivre" on, Sowel opens the running action's room and points
+- [x] AC4 — A visitor cannot queue a second action while theirs waits.
+- [x] AC5 — With "Suivre" on, Sowel opens the running action's room and points
       at the recipe that acted; with it off, it stays where the visitor is.
-- [ ] AC6 — Usable on a phone in portrait (390 × 844).
+- [x] AC6 — Usable on a phone in portrait (390 × 844).
 - [ ] AC7 — The core is untouched: the stock image, no plugin but the simulator.
 
 ## Edge cases
